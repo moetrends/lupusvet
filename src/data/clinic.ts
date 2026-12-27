@@ -10,7 +10,8 @@ const toE164 = (p: string) => {
 };
 
 const phoneE164 = toE164(data.phone);
-const whatsappE164 = toE164(data.whatsappPhone || data.phone);
+// Panel boş alanı dosyaya yazmaz: whatsappPhone yoksa telefon kullanılır.
+const whatsappE164 = toE164((data as { whatsappPhone?: string }).whatsappPhone || data.phone);
 
 export const clinic = {
   ...data,

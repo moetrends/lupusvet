@@ -14,7 +14,8 @@ const services = defineCollection({
       heroAlt: z.string(),
       includes: z.array(z.string()),
       faq: z.array(z.object({ q: z.string(), a: z.string() })).min(3),
-      related: z.array(z.string()).default([]),
+      // Panelde boş bırakılan satırlar null gelir, atlanır.
+      related: z.array(z.string().nullable()).default([]).transform((r) => r.filter((x): x is string => !!x)),
     }),
 });
 
