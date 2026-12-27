@@ -113,6 +113,16 @@ Ayda 1-2 yazı Google sıralaması için çok değerlidir. Vaka yazıları için
 
 ---
 
+## Sayfaya video eklemek
+
+Hizmet veya blog metninde boş bir satıra videonun linkini yapıştırın, **Save**'e basın. Site linki kendisi oynatıcıya çevirir. Instagram gönderileri, Reels ve YouTube videoları için çalışır. Alıntı ya da başka bir biçim vermeniz gerekmez.
+
+- **Instagram'da müzikli videolar:** Videoda telifli bir şarkı varsa Instagram onu başka sitelerde oynatmaz. Sayfada kapak görseli çıkar, tıklayınca Instagram açılır.
+- **Her videonun sayfada oynaması için:** Videoyu telifli müzik olmadan YouTube'a yükleyip YouTube linkini yapıştırın.
+- Linkin kendisi yerine bir yazı koyarsanız (“videomuzu izleyin” gibi) oynatıcı değil, normal link görünür.
+
+---
+
 ## Google yorumları
 
 **Klinik → Google yorumları**

@@ -105,6 +105,19 @@
   .prose-lupus figure img { border-radius: 14px; }
   .prose-lupus figcaption { font-size: .95rem; color: var(--color-muted); margin-top: .5rem; }
   .prose-lupus blockquote { border-left: 3px solid var(--color-leaf); padding-left: 1rem; font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; }
+  /* Alıntı olarak yapıştırılmış video: alıntı süsü olmadan */
+  .prose-lupus blockquote:has(.video) { border: 0; padding: 0; font: inherit; }
+
+  .video { display: block; max-width: 34rem; font-family: var(--font-sans); font-style: normal; font-size: 1rem; }
+  .video[data-portrait] { max-width: 26rem; }
+  .video-play { display: flex; width: 100%; aspect-ratio: 16 / 9; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; padding: 1rem; border-radius: 20px; background: var(--color-navy-deep); color: #fff; text-align: center; cursor: pointer; }
+  .video-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin-bottom: .6rem; padding-left: .15rem; border-radius: 999px; background: #fff; color: var(--color-navy-deep); transition: transform .2s var(--ease-out); }
+  .video-label { font-size: 1.15rem; font-weight: 700; }
+  .video-note { font-size: .95rem; color: rgb(255 255 255 / .7); }
+  .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 20px; background: #fff; }
+  .video[data-portrait] iframe { aspect-ratio: 9 / 16; }
+  .video-link { display: inline-block; margin-top: .6rem; color: var(--color-navy); text-decoration: underline; text-underline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .video-play:hover .video-icon { transform: scale(1.06); } }
 }
 
 /* ───────── Hareket katmanı ─────────

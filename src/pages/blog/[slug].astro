@@ -3,6 +3,9 @@ import { Image, getImage } from 'astro:assets';
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ContentLink from '../../components/ContentLink.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import { parseVideo } from '../../lib/video';
 import { clinic } from '../../data/clinic';
 import { blogPostingSchema } from '../../lib/schema';
 
@@ -13,6 +16,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props as { entry: CollectionEntry<'blog'> };
 const { Content } = await render(entry);
+const video = parseVideo(entry.data.source);
 const service = entry.data.service ? await getEntry('services', entry.data.service) : undefined;
 const heroImg = await getImage({ src: entry.data.hero, width: 1200, format: 'jpg' });
 const date = entry.data.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -37,10 +41,13 @@ const date = entry.data.date.toLocaleDateString('tr-TR', { day: 'numeric', month
       <div>
         <Image src={entry.data.hero} alt={entry.data.heroAlt} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 680px, 100vw" loading="eager" class="max-h-[34rem] w-full rounded-[24px] object-cover" />
         <div class="prose-lupus measure mt-10">
-          <Content />
+          <Content components={{ a: ContentLink }} />
         </div>
-        {entry.data.source && (
-          <p class="measure mt-10 text-[1rem] text-muted">Bu vakanın videosu: <a href={entry.data.source} target="_blank" rel="noopener" class="link text-navy">Instagram’da izleyin</a>.</p>
+        {video && (
+          <div class="measure mt-10"><VideoEmbed video={video} label={entry.data.category === 'vaka' ? 'Vakanın videosunu izle' : 'Bu konudaki videomuzu izle'} /></div>
+        )}
+        {entry.data.source && !video && (
+          <p class="measure mt-10 text-[1rem] text-muted">Kaynak: <a href={entry.data.source} target="_blank" rel="noopener" class="link text-navy">{new URL(entry.data.source).hostname.replace(/^www\./, '')}</a></p>
         )}
         <p class="measure mt-6 rounded-2xl bg-mist p-5 text-[1rem]">Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz. Dostunuzda benzer belirtiler varsa <a href={`tel:${clinic.phoneE164}`} class="link font-bold text-navy">{clinic.phone}</a> numarasından bize ulaşın.</p>
       </div>

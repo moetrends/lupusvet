@@ -1,0 +1,10 @@
+---
+// Panelde yazılan metinlerdeki linkler. Olduğu gibi yapıştırılmış bir video adresi oynatıcıya dönüşür;
+// kendi metni olan linkler ("videomuz" gibi) normal link olarak kalır.
+import VideoEmbed from './VideoEmbed.astro';
+import { parseVideo } from '../lib/video';
+const { href, ...rest } = Astro.props;
+const text = (await Astro.slots.render('default') ?? '').replace(/<[^>]*>/g, '').trim();
+const video = /^(https?:\/\/|www\.)/i.test(text) ? parseVideo(href) : undefined;
+---
+{video ? <VideoEmbed video={video} /> : <a href={href} {...rest}><slot /></a>}

@@ -158,3 +158,11 @@ test('Search Console doğrulama dosyası değişmeden yayında', () => {
   assert.ok(existsSync(f), 'doğrulama dosyası yok');
   assert.equal(readFileSync(f, 'utf8').trim(), 'google-site-verification: google24163d6dd3ce3531.html');
 });
+
+test('yapıştırılan video linkleri oynatıcıya dönüşüyor, tıklanmadan iframe yüklenmiyor', () => {
+  for (const p of contentPages) {
+    assert.doesNotMatch(p.html, /<iframe/, `${p.route}: hazır iframe`);
+    assert.doesNotMatch(p.html, /<a [^>]*>\s*https?:\/\/(www\.)?(instagram\.com\/([\w.]+\/)?(reels?|p|tv)\/|youtu)/, `${p.route}: ham video linki`);
+  }
+  assert.match(get('/blog/vaka-gece-entropion').html, /data-video="https:\/\/www\.instagram\.com\/reel\/CtliXs3o0Xn\/embed\/"/);
+});

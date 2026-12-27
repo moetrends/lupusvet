@@ -4,6 +4,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ContentLink from '../../components/ContentLink.astro';
 import ServiceIcon from '../../components/ServiceIcon.astro';
 import { clinic } from '../../data/clinic';
 import { serviceSchema, faqSchema } from '../../lib/schema';
@@ -42,7 +43,7 @@ const posts = (await getCollection('blog')).filter((p) => p.data.service === ent
 
     <div class="wrap mt-14 grid gap-14 lg:grid-cols-[1fr_20rem]">
       <div class="prose-lupus measure">
-        <Content />
+        <Content components={{ a: ContentLink }} />
         <Faq items={entry.data.faq} />
       </div>
 

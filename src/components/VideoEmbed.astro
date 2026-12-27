@@ -1,0 +1,38 @@
+---
+// Tıklayınca sayfada açılan video. Tıklanana kadar Instagram/YouTube'a hiçbir istek gitmez:
+// sayfa hızı ve KVKK için. Paragraf içinde de kullanıldığından yalnızca satır içi etiketler var.
+import type { Video } from '../lib/video';
+interface Props { video: Video; label?: string }
+const { video, label = 'Videoyu izle' } = Astro.props;
+---
+<span class="video" data-video={video.embed} data-site={video.site} data-portrait={video.portrait ? '' : undefined}>
+  <button type="button" class="video-play">
+    <span class="video-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" /></svg></span>
+    <span class="video-label">{label}</span>
+    <span class="video-note">Video {video.site}’dan yüklenir</span>
+  </button>
+  <a href={video.url} target="_blank" rel="noopener" class="video-link">{video.site}’da aç</a>
+</span>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', (e) => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.video!;
+      f.title = `${box.dataset.site} videosu`;
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      (e.currentTarget as HTMLElement).replaceWith(f);
+      f.focus();
+    });
+  });
+  // Instagram, gönderinin gerçek yüksekliğini mesajla bildirir.
+  addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.instagram.com') return;
+    let h: unknown;
+    try { const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; if (d?.type === 'MEASURE') h = d.details?.height; } catch { return; }
+    if (typeof h !== 'number' || h < 100) return;
+    document.querySelectorAll<HTMLIFrameElement>('[data-video] iframe').forEach((f) => {
+      if (f.contentWindow === e.source) { f.style.aspectRatio = 'auto'; f.style.height = `${h}px`; }
+    });
+  });
+</script>
