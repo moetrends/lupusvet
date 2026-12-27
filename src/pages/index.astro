@@ -9,7 +9,8 @@ import MapEmbed from '../components/MapEmbed.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import { clinic, fullAddress, telHref } from '../data/clinic';
-import { personSchema } from '../lib/schema';
+import Faq from '../components/Faq.astro';
+import { personSchema, faqSchema } from '../lib/schema';
 import { pageData } from '../lib/pages';
 
 const page = await pageData('anasayfa');
@@ -21,7 +22,7 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.dat
   title={page.seo.title}
   description={page.seo.description}
   image={page.hero.image}
-  schema={[personSchema()]}
+  schema={[personSchema(), ...(page.faq.length ? [faqSchema(page.faq)] : [])]}
 >
   <!-- Hero: tam genişlik, lacivert panel + kenara taşan fotoğraf -->
   <section class="relative overflow-hidden bg-navy-deep text-white">
@@ -108,7 +109,7 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.dat
       <li class="bg-navy">
         <a href="/hizmetler" class="group flex h-full flex-col justify-between p-6 text-white no-underline transition-colors duration-200 hover:bg-navy-deep">
           <span class="font-serif text-[1.3rem] leading-tight font-semibold">Tüm hizmetler ve rutin işlemler</span>
-          <span class="mt-6 text-white/70">Aşı, parazit, mikroçip, tırnak kesimi ve daha fazlası</span>
+          <span class="mt-6 text-white/70">Tırnak kesimi, tıraş, pansuman ve bandaj</span>
         </a>
       </li>
     </ul>
@@ -167,6 +168,8 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.dat
       </ul>
     </section>
   )}
+
+  {page.faq.length > 0 && <div class="wrap mt-8"><Faq items={page.faq} /></div>}
 
   <!-- Konum -->
   <section class="wrap mt-24 grid gap-10 md:grid-cols-[1fr_1.4fr]" aria-labelledby="konum-baslik">

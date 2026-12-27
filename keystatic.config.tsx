@@ -244,6 +244,10 @@ export default config({
           { title: req('Başlık'), text: req('Metin', { multiline: true }) },
           { label: 'Hasta duvarı bölümü', description: 'Fotoğraflar “Hasta duvarı” sayfasından yönetilir.' },
         ),
+        faq: fields.array(
+          fields.object({ q: req('Soru'), a: req('Cevap', { multiline: true }) }),
+          { label: 'Sık sorulan sorular', description: 'Çalışma saati ya da adres değişirse buradaki cevapları da güncelleyin.', itemLabel: (p) => p.fields.q.value },
+        ),
         location: fields.object(
           { image: img('anasayfa', 'Fotoğraf'), imageAlt: alt() },
           { label: 'Konum bölümü' },
@@ -368,6 +372,16 @@ export default config({
         heroAlt: alt(),
         service: fields.relationship({ label: 'İlgili hizmet', collection: 'services' }),
         source: fields.url({ label: 'Kaynak (Instagram gönderisi vb.)' }),
+        author: fields.select({
+          label: 'Yazan',
+          description: 'Yazıyı okuyup onayladıysanız “Vet. Hek. Yunus Kurt” seçin, yazı sizin imzanızla görünür.',
+          options: [
+            { label: 'Vet. Hek. Yunus Kurt', value: 'hekim' },
+            { label: 'Lupus Veteriner Kliniği', value: 'klinik' },
+          ],
+          defaultValue: 'hekim',
+        }),
+        updated: fields.date({ label: 'Güncelleme tarihi', description: 'Yazıda önemli bir bilgiyi değiştirdiğinizde bugünün tarihini seçin.' }),
         content: fields.mdx({
           label: 'Yazı',
           options: { image: { directory: 'src/assets/content/blog', publicPath: '../../assets/content/blog/' } },

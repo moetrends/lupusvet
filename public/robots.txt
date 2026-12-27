@@ -1,22 +1,19 @@
+# Arama motorları ve yapay zekâ botları (ChatGPT, Perplexity, Claude, Google AI) siteyi okuyabilir.
 User-agent: *
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 Allow: /
 Disallow: /keystatic
 Disallow: /api/keystatic
-
-# AI arama motorları (ChatGPT, Perplexity, Claude, Google AI) kliniği bulabilsin
-User-agent: GPTBot
-Allow: /
-User-agent: OAI-SearchBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: Claude-SearchBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
 
 Sitemap: https://lupusveteriner.com/sitemap-index.xml

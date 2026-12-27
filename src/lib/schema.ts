@@ -36,7 +36,7 @@ export function vetClinicSchema(image?: string) {
     })),
     areaServed: clinic.areaServed.map((name) => ({ '@type': 'Place', name })),
     sameAs: [clinic.instagramUrl, clinic.mapsCidUrl, clinic.bookingUrl],
-    employee: { '@id': VET_ID },
+    employee: { '@type': 'Person', '@id': VET_ID, name: clinic.vet.name, jobTitle: clinic.vet.title, url: abs('/veteriner-hekim-yunus-kurt') },
     knowsAbout: clinic.species.map((s) => `${s} sağlığı`),
     potentialAction: {
       '@type': 'ReserveAction',
@@ -44,6 +44,10 @@ export function vetClinicSchema(image?: string) {
       name: 'Randevu al',
     },
   };
+}
+
+export function websiteSchema() {
+  return { '@type': 'WebSite', '@id': `${clinic.url}/#site`, url: clinic.url, name: clinic.name, alternateName: clinic.shortName, inLanguage: 'tr-TR', publisher: { '@id': ORG_ID } };
 }
 
 export function personSchema() {
@@ -94,18 +98,22 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
   };
 }
 
-export function blogPostingSchema(p: { title: string; description: string; date: Date; slug: string; image: string }) {
+export function blogPostingSchema(p: { title: string; description: string; date: Date; updated?: Date | null; author: 'hekim' | 'klinik'; slug: string; image: string }) {
   return {
     '@type': 'BlogPosting',
     headline: p.title,
     description: p.description,
     datePublished: p.date.toISOString(),
-    dateModified: p.date.toISOString(),
+    dateModified: (p.updated ?? p.date).toISOString(),
     url: abs(`/blog/${p.slug}`),
     mainEntityOfPage: abs(`/blog/${p.slug}`),
     image: abs(p.image),
     inLanguage: 'tr-TR',
-    author: { '@id': VET_ID, '@type': 'Person', name: clinic.vet.name },
+    author:
+      p.author === 'hekim'
+        ? { '@id': VET_ID, '@type': 'Person', name: clinic.vet.name, url: abs('/veteriner-hekim-yunus-kurt') }
+        : { '@id': ORG_ID, '@type': 'Organization', name: clinic.name, url: clinic.url },
+    isPartOf: { '@id': `${clinic.url}/#site` },
     publisher: { '@id': ORG_ID },
   };
 }

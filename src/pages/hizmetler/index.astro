@@ -8,14 +8,14 @@ import ServiceIcon from '../../components/ServiceIcon.astro';
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base
-  title="Veteriner Hizmetlerimiz: Cerrahi, Ortopedi, Ultrason, Laboratuvar"
-  description="Lupus Veteriner Kliniği'nde kedi ve köpekler için cerrahi, dahiliye, ortopedi, doğum, ultrason, ekokardiyografi, dermatoloji, onkoloji, diş ve laboratuvar."
+  title="Adana Veteriner Hizmetleri: Aşı, Kısırlaştırma, Ameliyat"
+  description="Çukurova'daki Lupus Veteriner Kliniği'nde kedi, köpek ve tavşan için aşı, kısırlaştırma, ameliyat, ortopedi, ultrason, kalp muayenesi ve kan tahlili."
   breadcrumbs={[{ name: 'Hizmetler', url: '/hizmetler' }]}
 >
   <section class="wrap pt-8">
     <h1 class="hero-line max-w-3xl">Hizmetlerimiz</h1>
     <p class="measure mt-5 text-[1.2rem] text-ink/85">
-      Muayene, tahlil, görüntüleme ve ameliyat aynı klinikte. Dostunuzu başka bir yere göndermeden, çoğu zaman aynı gün tanı koyup tedaviye başlıyoruz.
+      Muayene, tahlil, görüntüleme ve ameliyat aynı klinikte. Çoğu zaman aynı gün tanı koyup tedaviye başlıyoruz.
     </p>
   </section>
 
@@ -35,7 +35,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 
   <section class="wrap mt-20">
     <h2>Diğer rutin işlemler</h2>
-    <p class="measure mt-4">Aşı ve iç-dış parazit uygulamaları, mikroçip (pasaport ve kayıt için), tırnak kesimi, tıraş, pansuman ve bandaj, ötenazi ve nekropsi. Kedi, köpek ve tavşanlara bakıyoruz. Adana içinde evde muayene hizmeti de veriyoruz; randevu için arayın.</p>
+    <p class="measure mt-4">Tırnak kesimi, tıraş, pansuman ve bandaj, ötenazi ve nekropsi yapıyoruz. Kedi, köpek ve tavşanlara bakıyoruz.</p>
   </section>
 
   <CtaBand />

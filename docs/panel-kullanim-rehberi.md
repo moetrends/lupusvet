@@ -123,6 +123,19 @@ Hizmet veya blog metninde boş bir satıra videonun linkini yapıştırın, **Sa
 
 ---
 
+## Yazıyı imzalamak
+
+Yeni yazılar "Hazırlayan: Lupus Veteriner Kliniği" olarak görünür. Bir yazıyı okuyup onayladıysanız **Blog yazıları**'nda açın, **Yazan** alanından "Vet. Hek. Yunus Kurt"u seçip kaydedin. Hekim imzası, sağlık yazılarında hem okurun hem Google'ın güvenini artırır.
+
+## Google'da öne çıkmak için yazarken
+
+- Bir başlıkta şehir adını bir kez yazın. "Adana Kedi Muayenesi, Adana Köpek Muayenesi" gibi tekrarlar Google'da ters etki yapar.
+- İlk cümlede sorunun cevabını verin, ayrıntıyı sonra anlatın.
+- Kendi vakanızı yazın: hayvanın adı, şikâyeti, ne yaptığınız ve sonuç. Bunu başka hiçbir site yazamaz.
+- Çalışma saati ya da adres değişirse **Ana sayfa** içindeki sık sorulan soruları ve **Hizmetler** içindeki Acil Veteriner sayfasını da güncelleyin.
+
+---
+
 ## Google yorumları
 
 **Klinik → Google yorumları**

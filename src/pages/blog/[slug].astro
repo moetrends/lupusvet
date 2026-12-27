@@ -19,7 +19,7 @@ const { Content } = await render(entry);
 const video = parseVideo(entry.data.source);
 const service = entry.data.service ? await getEntry('services', entry.data.service) : undefined;
 const heroImg = await getImage({ src: entry.data.hero, width: 1200, format: 'jpg' });
-const date = entry.data.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base
   title={entry.data.title}
@@ -27,14 +27,18 @@ const date = entry.data.date.toLocaleDateString('tr-TR', { day: 'numeric', month
   image={entry.data.hero}
   type="article"
   breadcrumbs={[{ name: 'Blog', url: '/blog' }, { name: entry.data.title, url: `/blog/${entry.id}` }]}
-  schema={[blogPostingSchema({ title: entry.data.title, description: entry.data.description, date: entry.data.date, slug: entry.id, image: heroImg.src })]}
+  schema={[blogPostingSchema({ title: entry.data.title, description: entry.data.description, date: entry.data.date, updated: entry.data.updated, author: entry.data.author, slug: entry.id, image: heroImg.src })]}
 >
   <article class="wrap pt-8">
     <header class="max-w-3xl">
-      <p class="text-muted">{entry.data.category === 'vaka' ? 'Vaka hikâyesi' : 'Bilgi'}, {date}</p>
+      <p class="text-muted">{entry.data.category === 'vaka' ? 'Vaka hikâyesi' : 'Bilgi'}, <time datetime={entry.data.date.toISOString().slice(0, 10)}>{fmt(entry.data.date)}</time>{entry.data.updated && <> (güncelleme: <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{fmt(entry.data.updated)}</time>)</>}</p>
       <h1 class="mt-3">{entry.data.title}</h1>
       <p class="mt-5 text-[1.2rem] text-ink/85">{entry.data.description}</p>
-      <p class="mt-5 text-[1rem]">Yazan: <a href="/veteriner-hekim-yunus-kurt" class="link font-bold text-navy">Vet. Hek. Yunus Kurt</a></p>
+      <p class="mt-5 text-[1rem]">
+        {entry.data.author === 'hekim'
+          ? <>Yazan: <a href="/veteriner-hekim-yunus-kurt" class="link font-bold text-navy">Vet. Hek. Yunus Kurt</a></>
+          : <>Hazırlayan: <a href="/hakkimizda" class="link font-bold text-navy">{clinic.name}</a></>}
+      </p>
     </header>
 
     <div class="mt-10 grid gap-14 lg:grid-cols-[1fr_18rem]">
@@ -49,7 +53,7 @@ const date = entry.data.date.toLocaleDateString('tr-TR', { day: 'numeric', month
         {entry.data.source && !video && (
           <p class="measure mt-10 text-[1rem] text-muted">Kaynak: <a href={entry.data.source} target="_blank" rel="noopener" class="link text-navy">{new URL(entry.data.source).hostname.replace(/^www\./, '')}</a></p>
         )}
-        <p class="measure mt-6 rounded-2xl bg-mist p-5 text-[1rem]">Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz. Dostunuzda benzer belirtiler varsa <a href={`tel:${clinic.phoneE164}`} class="link font-bold text-navy">{clinic.phone}</a> numarasından bize ulaşın.</p>
+        <p class="measure mt-6 rounded-2xl bg-mist p-5 text-[1rem]">Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz. Hayvanınızda benzer belirtiler varsa <a href={`tel:${clinic.phoneE164}`} class="link font-bold text-navy">{clinic.phone}</a> numarasından bize ulaşın.</p>
       </div>
       <aside class="space-y-8 lg:sticky lg:top-28 lg:self-start">
         {service && (

@@ -9,7 +9,7 @@ import { verificationMeta } from '../lib/tracking';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { clinic } from '../data/clinic';
-import { vetClinicSchema, breadcrumbSchema, graph } from '../lib/schema';
+import { vetClinicSchema, websiteSchema, breadcrumbSchema, graph } from '../lib/schema';
 import defaultOg from '../assets/photos/yunus-kurt-golden.jpg';
 
 interface Props {
@@ -24,8 +24,10 @@ interface Props {
 const { title, description, image, schema = [], breadcrumbs, type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', clinic.url).href;
 const og = await getImage({ src: image ?? defaultOg, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const fullTitle = title.includes('Lupus') ? title : `${title} | ${clinic.shortName}`;
-const nodes = [vetClinicSchema(og.src), ...schema];
+// Google uzun başlığı keser: marka yalnızca sığıyorsa eklenir.
+const branded = `${title} | ${clinic.shortName}`;
+const fullTitle = title.includes('Lupus') || branded.length > 65 ? title : branded;
+const nodes = [websiteSchema(), vetClinicSchema(og.src), ...schema];
 if (breadcrumbs) nodes.push(breadcrumbSchema([{ name: 'Ana sayfa', url: '/' }, ...breadcrumbs]));
 ---
 <!doctype html>
@@ -36,7 +38,9 @@ if (breadcrumbs) nodes.push(breadcrumbSchema([{ name: 'Ana sayfa', url: '/' }, .
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={Astro.url.pathname.startsWith('/404') ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={`${clinic.name} blog`} href="/rss.xml" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />

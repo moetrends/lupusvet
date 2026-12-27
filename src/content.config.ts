@@ -32,6 +32,9 @@ const blog = defineCollection({
       // Panel boş alanları null olarak yazabilir.
       service: z.string().nullish(),
       source: z.string().url().nullish(),
+      // hekim: Yunus Kurt imzasıyla; klinik: hekim onayı bekleyen, klinik adına yazı
+      author: z.enum(['hekim', 'klinik']).nullish().transform((a) => a ?? 'hekim'),
+      updated: z.coerce.date().nullish(),
     }),
 });
 
@@ -49,6 +52,7 @@ const anasayfa = page('anasayfa', ({ image }) =>
     services: z.object({ title: z.string(), intro: z.string() }),
     vet: z.object({ image: image(), imageAlt: z.string(), text: z.string() }),
     wall: z.object({ title: z.string(), text: z.string() }),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).nullish().transform((f) => f ?? []),
     location: z.object({ image: image(), imageAlt: z.string() }),
   }),
 );

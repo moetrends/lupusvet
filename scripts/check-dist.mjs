@@ -54,6 +54,7 @@ test('title benzersiz', () => {
   for (const p of contentPages) {
     const t = attr(p.html, /<title>([^<]*)<\/title>/);
     assert.ok(t, `${p.route}: title yok`);
+    assert.ok(t.length <= 70, `${p.route}: title ${t.length} karakter`);
     assert.ok(!seen.has(t), `title tekrar: "${t}" (${seen.get(t)} ve ${p.route})`);
     seen.set(t, p.route);
   }
@@ -105,9 +106,10 @@ test('ana sayfa: VeterinaryCare şeması ve 2 çalışma saati kaydı', () => {
 const SERVICES = [
   'cerrahi', 'dahiliye', 'ortopedi-ve-travmatoloji', 'dogum-ve-jinekoloji', 'ultrasonografi',
   'ekokardiyografi', 'dermatoloji', 'onkoloji', 'agiz-ve-dis-hastaliklari', 'laboratuvar', 'goruntuleme',
+  'kisirlastirma', 'asi-ve-koruyucu-hekimlik', 'acil-veteriner', 'evde-veteriner-muayenesi',
 ];
 
-test('11 hizmet sayfası var ve FAQPage + Service şeması taşıyor', () => {
+test('15 hizmet sayfası var ve FAQPage + Service şeması taşıyor', () => {
   for (const s of SERVICES) {
     const p = get(`/hizmetler/${s}`);
     assert.ok(p, `/hizmetler/${s} yok`);
@@ -115,6 +117,13 @@ test('11 hizmet sayfası var ve FAQPage + Service şeması taşıyor', () => {
     assert.ok(types.includes('FAQPage'), `${s}: FAQPage yok`);
     assert.ok(types.includes('Service'), `${s}: Service yok`);
   }
+});
+
+test('WebSite şeması, RSS ve robots kuralları', () => {
+  for (const p of contentPages) assert.ok(flatTypes(jsonLd(p.html)).includes('WebSite'), `${p.route}: WebSite yok`);
+  assert.match(readFileSync(join(DIST, 'rss.xml'), 'utf8'), /<item>/);
+  assert.match(get('/404').html, /name="robots" content="noindex"/);
+  assert.match(get('/').html, /max-image-preview:large/);
 });
 
 test('randevu linkleri Vetimiz’e gidiyor', () => {
