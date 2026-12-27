@@ -1,11 +1,6 @@
 {
-  "ga4Id": "",
-  "gtmId": "",
-  "googleAdsId": "",
-  "metaPixelId": "",
-  "googleVerification": [],
-  "bingVerification": "",
-  "facebookDomainVerification": "",
-  "yandexVerification": "",
+  "googleVerification": [
+    "google-site-verification=fX1PZttesFzW4hmAtJwsD1KyAjW8SrDOtwvVANRyGPM"
+  ],
   "extraMeta": []
 }
