@@ -49,7 +49,7 @@ Site kanonik adresi `https://lupusveteriner.com` (www'suz). Site haritası, kano
 https://business.google.com → Lupus Veteriner Kliniği:
 
 - **Web sitesi:** `https://lupusveteriner.com` (zaten yazılı, kontrol edin).
-- **Randevu bağlantısı:** `https://www.vetimiz.com/klinikler/lupus-veteriner-klinigi`
+- **Randevu bağlantısı:** `https://www.vetimiz.com/randevu/lupus-veteriner-klinigi`
 - **Hizmetler:** sitedeki 11 hizmeti aynı adlarla ekleyin.
 - **Saatler:** Pazar 12:00–16:00 (klinik teyidi). Google İşletme Profili'ndeki 16:30'u 16:00 yapın. Değişirse `src/data/clinic.ts` içindeki `hours` satırı güncellenmeli.
 - **Fotoğraflar:** düzenli yeni fotoğraf ekleyin (ayda birkaç tane).

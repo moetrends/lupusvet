@@ -35,7 +35,7 @@ export function vetClinicSchema(image?: string) {
       closes: h.closes,
     })),
     areaServed: clinic.areaServed.map((name) => ({ '@type': 'Place', name })),
-    sameAs: [clinic.instagramUrl, clinic.mapsCidUrl, clinic.bookingUrl],
+    sameAs: [clinic.instagramUrl, clinic.mapsCidUrl, 'https://www.vetimiz.com/klinikler/lupus-veteriner-klinigi'],
     employee: { '@type': 'Person', '@id': VET_ID, name: clinic.vet.name, jobTitle: clinic.vet.title, url: abs('/veteriner-hekim-yunus-kurt') },
     knowsAbout: clinic.species.map((s) => `${s} sağlığı`),
     potentialAction: {

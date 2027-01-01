@@ -129,7 +129,7 @@ test('WebSite şeması, RSS ve robots kuralları', () => {
 test('randevu linkleri Vetimiz’e gidiyor', () => {
   const r = get('/randevu');
   assert.ok(r, '/randevu yok');
-  assert.match(r.html, /href="https:\/\/www\.vetimiz\.com\/klinikler\/lupus-veteriner-klinigi"/);
+  assert.match(r.html, /href="https:\/\/www\.vetimiz\.com\/randevu\/lupus-veteriner-klinigi"/);
 });
 
 test('blog: 8 yazı, her biri BlogPosting', () => {
